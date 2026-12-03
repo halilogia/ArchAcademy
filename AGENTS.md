@@ -68,3 +68,6 @@ has been exercised.
 
 Report facts: what changed, what the gate returned, what remains. No promises about future
 work, no summaries that restate the diff. If something could not be verified, say so plainly.
+
+## Hafıza
+- Oturum başında .agents/memory/MEMORY.md indeksini oku.
