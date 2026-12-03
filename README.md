@@ -6,195 +6,140 @@
 
 <br />
 
+[![Version](https://img.shields.io/badge/version-1.4.1-blue.svg)](package.json)
 [![GPL-3.0 License](https://img.shields.io/badge/License-GPL%203.0-blue.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-19-blue.svg)](https://reactjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-purple.svg)](https://vitejs.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
 [![PWA](https://img.shields.io/badge/PWA-Ready-orange.svg)](https://vite-pwa-org.netlify.app/)
 [![i18n](https://img.shields.io/badge/i18n-TR%2FEN-green.svg)](https://www.i18next.com/)
 
-**ArchAcademy** is a premium, high-performance educational portal designed for software engineers transitioning into senior architectural roles. It provides deep insights into sustainable software design, architectural patterns, and decision-making frameworks through an interactive, glassmorphic UI.
+**ArchAcademy is an interactive educational portal for software engineers transitioning into senior architecture roles.** Explore sustainable software design, architectural styles, system design topologies, and decision-making frameworks through a glassmorphic, offline-capable web app.
 
 ---
 
 ## 🌟 Core Pillars
 
-ArchAcademy is built upon three fundamental teaching philosophies:
+1. **Visual-First Philosophy**: Architectural styles such as Clean Architecture and Event-Driven Architecture are taught through interactive diagrams, sandboxes, and simulations rather than walls of text.
+2. **Trade-off Mindset**: Every architectural decision is a trade-off. ArchAcademy emphasizes *why* and *when* to choose a pattern, not just *how*.
+3. **Modern AI-Native Approach**: Covers contemporary topics including Agentic AI, RAG, and LLM-Ops alongside classic enterprise patterns.
 
-1.  **Visual First Philosophy**: Concepts like Clean Architecture or EDA are not just explained with text, but visualized through interactive diagrams and simulations.
-2.  **Trade-off Mindset**: Every architectural choice is a trade-off. ArchAcademy focuses on *why* and *when* to choose a pattern, rather than just *how*.
-3.  **Modern AI-Native Approach**: Covers contemporary patterns including Agentic AI, RAG (Retrieval-Augmented Generation), and LLM-Ops, alongside classic industry standards.
+---
 
 ## 🚀 Key Features
 
-### 🧩 Master Matrix
-A comprehensive comparison tool for major architectural styles (Clean, Vertical Slice, Hexagonal, Event-Driven, etc.), analyzed by development speed, testability, and scalability.
+- **Master Matrix**: Compare major architectural styles (Clean, Vertical Slice, Hexagonal, Event-Driven, Modular Monolith, etc.) across development speed, testability, and scalability.
+- **Architect's Compass (Wizard)**: Recommends an architectural starting point based on team size, time horizon, and domain complexity.
+- **Architect's Journey (Roadmap)**: A guided progression from *The Craftsman* to *The Visionary* covering SOLID, patterns, and technical leadership.
+- **System Design Sandbox (`/sandbox`)**: Drag and drop load balancers, API gateways, microservices, queues, workers, caches, databases, object stores, and search engines onto a topology canvas. A built-in reviewer scores your design and flags SPOFs, client-exposed databases, unconsumed queues, missing cache layers, and request cycles.
+- **ADR Generator (`/adr-generator`)**: Converts your sandbox topology into a **MADR 3.0.0** decision record with context, drivers, options, component inventory, redundancy plan, and an auto-generated Mermaid flowchart.
+- **Cloud-Synced Progress**: Stores lesson completion, quiz scores, and saved designs in Zustand with offline queueing, retry, and conflict merging (`npm run sync:serve` provides a reference REST server).
+- **Content Behind a CMS Port**: Resolves lessons, glossary, and acronyms via `ContentRepository` (remote CMS if `VITE_CMS_ENDPOINT` is set, bundled seed, or precached `public/cms/*.json`).
+- **Architect's Cheat Sheet (`/acronyms`)**: Reference guide for **KISS, DRY, WET, AHA, YAGNI, SOLID, GRASP, ACID, CAP, FIRST, STUPID**, and more.
+- **Advanced Fuzzy Search**: Powered by **Fuse.js** across 90+ pages.
+- **Multi-Language & PWA**: Full **EN/TR** localization (`i18next`), SEO metadata, and installable offline-first PWA support.
 
-### 🧭 Architect's Compass (Wizard)
-An intelligent discovery tool that analyzes your project requirements (team size, time horizon, domain complexity) and recommends the most suitable architectural starting point.
+### 🤖 AI-Native & Vibe Coding Matrix (Context & Locality)
 
-### 🛣️ Architect's Journey (Roadmap)
-A step-by-step career path from **The Craftsman** to **The Visionary**, covering SOLID principles, patterns, and strategic leadership.
-
-### 🧪 System Design Sandbox (`/sandbox`)
-Drag and drop load balancers, API gateways, microservices, message queues, workers, caches, databases, object stores and search engines onto a topology canvas. Draw connections, set replica counts, and let the topology reviewer score your design and flag single points of failure, client-exposed databases, unconsumed queues, missing cache layers and request cycles.
-
-### 📄 ADR Generator (`/adr-generator`)
-Turns your sandbox topology into a **MADR 3.0.0** decision record: context, decision drivers, considered options, the decision, a component inventory, a redundancy plan, an auto-generated Mermaid flowchart, consequences, open architectural risks and review triggers. Copy to clipboard or download the `.md` for your repository.
-
-### ☁️ Cloud-synced progress
-Lesson completion, quiz scores and saved designs are held in a Zustand store and pushed to a REST endpoint with conflict merging, retry and offline queueing. `npm run sync:serve` starts a dependency-free reference implementation of that contract, and a conformance suite drives the real client against it. The legacy local storage state is migrated automatically, and the app stays fully usable offline.
-
-### 📚 Content behind a CMS port
-Lessons, glossary, acronyms, the comparison matrix and search content are resolved through a `ContentRepository`: remote CMS first when `VITE_CMS_ENDPOINT` is configured, then a bundled seed, then `public/cms/*.json` precached for offline use. Content authors edit the TypeScript data modules and run `npm run cms:export`; presentation code never imports them, which is why the glossary page chunk is 6.8 KB instead of 198 KB.
-
-### 📜 Architect's Cheat Sheet (`/acronyms`)
-Comprehensive reference guide for software engineering acronyms & core principles: **KISS, DRY, WET, AHA, YAGNI, SOLID, GRASP, ACID, CAP, FIRST, STUPID**, and more.
-
-### 🔍 Advanced Fuzzy Search
-Powered by **Fuse.js**, find any architectural concept instantly across 90+ pages with intelligent keyword matching.
-
-### 🌍 Multi-language & SEO
-Full **i18n** support (TR/EN) and optimized for search engines with dynamic meta tags, sitemaps, and structured data.
-
-### 🤖 AI-Native & Vibe Coding Mimari Matrisi (AI Context & Locality)
-ArchAcademy, mimarileri sadece geleneksel metriklerle değil; **AI-Native geliştirme (Vibe Coding, Context Locality, Klasör Atlama)** ekseninde de değerlendirir:
-
-| Mimari / Stil | 📁 AI Locality (Klasör Atlama) | ⭐ GitHub Popülaritesi | 🧘 Vibe Coding (Anlaşılabilirlik) | 🎯 Toplam |
+| Architecture / Style | AI Locality | GitHub Popularity | Vibe Coding Clarity | Score |
 | :--- | :---: | :---: | :---: | :---: |
-| 👑 **Vertical Slice Architecture** | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐⭐ (5/5) | **14 / 15** |
-| 🚀 **Pragmatic Monolith (Modular)** | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | **14 / 15** |
-| ⚛️ **Component-Driven / Islands** | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐ (4/5) | **13 / 15** |
-| 🌐 **Classic MVC** | ⭐⭐⭐ (3/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐ (4/5) | **12 / 15** |
-| ⚡ **Serverless / FaaS** | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐ (3/5) | **11 / 15** |
-| 🧱 **n-Tier / Katmanlı Mimari** | ⭐⭐ (2/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐ (3/5) | **10 / 15** |
-| 💎 **Clean Architecture** | ⭐⭐ (2/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐ (2/5) | **9 / 15** |
-| ⬡ **Hexagonal (Ports & Adapters)** | ⭐⭐ (2/5) | ⭐⭐⭐⭐ (4/5) | ⭐⭐ (2/5) | **8 / 15** |
+| **Vertical Slice Architecture** | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐⭐ (5/5) | **14 / 15** |
+| **Pragmatic Monolith (Modular)** | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | **14 / 15** |
+| **Component-Driven / Islands** | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐ (4/5) | **13 / 15** |
+| **Classic MVC** | ⭐⭐⭐ (3/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐ (4/5) | **12 / 15** |
+| **Serverless / FaaS** | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐ (3/5) | **11 / 15** |
+| **n-Tier / Layered** | ⭐⭐ (2/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐ (3/5) | **10 / 15** |
+| **Clean Architecture** | ⭐⭐ (2/5) | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐ (2/5) | **9 / 15** |
+| **Hexagonal (Ports & Adapters)** | ⭐⭐ (2/5) | ⭐⭐⭐⭐ (4/5) | ⭐⭐ (2/5) | **8 / 15** |
 
-### 📱 PWA & Offline Support
-Installable as a standalone app on desktop and mobile. All architectural guides are available offline for on-the-go learning.
+---
 
-## 🛠 Tech Stack
+## 🛠️ Tech Stack
 
-- **Framework**: [React 19](https://react.dev/)
-- **Build Tool**: [Vite 7](https://vitejs.dev/)
-- **Language**: [TypeScript 5](https://www.typescriptlang.org/)
-- **Routing**: [React Router DOM 7](https://reactrouter.com/)
-- **State Management**: [Zustand 5](https://zustand-demo.pmnd.rs/)
-- **Search Engine**: [Fuse.js](https://www.fusejs.io/)
-- **Localization**: [i18next](https://www.i18next.com/)
-- **SEO**: [React Helmet Async](https://github.com/staylor/react-helmet-async)
-- **PWA**: [Vite PWA Plugin](https://vite-pwa-org.netlify.app/)
-- **Animations**: [Framer Motion 12](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Styling**: Vanilla CSS (Modern CSS Variables & Glassmorphism)
-- **Testing**: [Vitest 4](https://vitest.dev/) + [Testing Library](https://testing-library.com/)
+- **Framework & Build**: React 19, Vite 7, TypeScript 5.9
+- **Routing & State**: React Router DOM 7, Zustand 5
+- **Search, i18n & SEO**: Fuse.js, `i18next`, React Helmet Async, `vite-plugin-pwa`
+- **UI & Motion**: Framer Motion 12, Lucide React, Vanilla CSS (CSS Variables & Glassmorphism)
+- **Quality & Testing**: Vitest 4, Testing Library, ESLint 9, Husky, Knip
 
-## 📥 Getting Started
+---
+
+## 🚀 Installation & Quick Start
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
 
-### Installation
+- **Node.js 18+** & npm
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/halilogia/ArchAcademy.git
-   ```
-
-2. Navigate to the project directory:
-   ```bash
-   cd CA
-   ```
-
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-## 📂 Project Structure
-
-The project follows a modified Clean Architecture structure for the frontend:
-
-```text
-.
-├── .github/workflows/         # CI/CD Pipelines (Build, Test, Deploy)
-├── public/                    # Static assets & Manifest (PWA, Sitemap, Robots)
-├── decisions/                  # Architecture decision records (MADR 3.0.0)
-├── scripts/                   # Graph generator, CMS export, SPA fallback, ADR lint, content audits
-├── server/                    # Reference cloud progress sync service (REST)
-├── src/
-│   ├── domain/                # Pure business logic (Entities, Use Cases, Repository Ports)
-│   │   ├── entities/          # CmsEntry, Sandbox, Progress
-│   │   ├── repositories/      # ContentRepository, ProgressRepository (ports)
-│   │   └── usecases/          # TopologyAnalyzer, AdrGenerator, QuizScorer, ProgressMerger
-│   ├── infrastructure/        # Adapters: CMS client, cloud sync, offline cache, stores
-│   │   ├── cms/               # Remote-first content repository + bundled seed snapshots
-│   │   ├── config/            # Typed environment configuration
-│   │   ├── repositories/      # CloudProgress, LocalProgressCache, SyncingProgressRepository
-│   │   ├── storage/           # Safe storage wrapper (quota tolerant)
-│   │   └── stores/            # Zustand stores (progress, sandbox)
-│   ├── i18n/                  # Localization configuration and translations
-│   ├── presentation/          # UI layer
-│   │   ├── components/        # Reusable UI elements (SEO, Navbar, CommandPalette, sandbox/, adr/)
-│   │   ├── pages/             # 90+ architecture pages (Clean Arch, Agentic AI, Sandbox, etc.)
-│   │   ├── context/           # Thin adapter over the progress store
-│   │   ├── hooks/             # Custom React hooks (useCmsCollection, useAssessmentQuiz)
-│   │   ├── navigation/        # Routing configuration (AppRouter)
-│   │   └── themes/            # Design tokens and theme configuration
-│   ├── tests/                 # Unit and integration tests (Vitest)
-│   └── assets/                # Local images and styles
-├── eslint.config.js           # Modern ESLint (v9+) configuration
-└── vite.config.js             # Vite configuration with PWA and Vitest setup
+```bash
+git clone https://github.com/halilogia/ArchAcademy.git
+cd ArchAcademy
+npm install
+npm run dev
 ```
 
 ### Configuration
 
-All runtime configuration is optional; the app runs fully offline without it. Copy `.env.example` to `.env` to enable remote services.
+All runtime configuration is optional; the app runs fully offline without it. Copy `.env.example` to `.env` to connect remote CMS or progress sync services:
 
 | Variable | Purpose |
-|----------|---------|
+| --- | --- |
 | `VITE_CMS_ENDPOINT` | Headless CMS base URL serving `GET {endpoint}/collections/{name}` |
 | `VITE_CMS_TOKEN` | Optional bearer token for the CMS |
 | `VITE_CMS_TIMEOUT_MS` | CMS request timeout (default `6000`) |
 | `VITE_PROGRESS_SYNC_ENDPOINT` | REST base URL for progress sync (`GET`/`PUT {endpoint}/progress/{ownerId}`) |
 | `VITE_PROGRESS_SYNC_TOKEN` | Optional bearer token for the sync endpoint |
 | `VITE_PROGRESS_SYNC_TIMEOUT_MS` | Sync request timeout (default `8000`) |
-| `VITE_PROGRESS_USER_ID` | Owner id used to scope progress on the server (default `local-learner`) |
-| `VITE_BASE_PATH` | Deployment base path. Defaults to `/ArchAcademy/` in CI and `/` locally. |
+| `VITE_PROGRESS_USER_ID` | Owner ID scoping progress on the server (default `local-learner`) |
+| `VITE_BASE_PATH` | Deployment base path (defaults to `/ArchAcademy/` in CI and `/` locally) |
 
 ### Available Scripts
 
 | Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production (PWA included) |
+| --- | --- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Scan graph, export CMS collections, build production bundle & SPA fallback |
 | `npm run preview` | Preview production build locally |
-| `npm run test` | Run test suite with Vitest in watch mode |
-| `npm run test:run` | Run test suite once |
-| `npm run lint` | Run ESLint check |
-| `npm run lint:fix` | Run ESLint and automatically fix issues |
-| `npm run check` | Type-check with TypeScript |
+| `npm run test` | Run Vitest in watch mode |
+| `npm run test:run` | Run Vitest suite once |
+| `npm run test:coverage` | Run Vitest with coverage |
+| `npm run check` | Type-check with TypeScript (`tsc --noEmit`) |
+| `npm run lint` | Run ESLint with zero-warnings policy |
+| `npm run lint:fix` | Auto-fix ESLint issues |
 | `npm run scan` | Generate project dependency graph |
 | `npm run cms:export` | Export content modules to `public/cms/*.json` |
-| `npm run cms:check` | Fail if the exported collections drifted from the data modules |
+| `npm run cms:check` | Verify exported CMS collections match source modules |
 | `npm run docs:audit` | Audit search index coverage and glossary completeness |
-| `npm run verify` | Typecheck, lint, tests and the content audit in one command |
-| `npm run adr:lint` | Validate `decisions/*.md` against the MADR 3.0.0 structure |
-| `npm run sync:serve` | Start the reference progress sync backend |
-| `npm run cms:serve` | Start the reference CMS backend |
-| `npm run services:smoke` | Check both service contracts against a running pair |
-| `/diagnostics` | In-app runtime metrics: long tasks, route transitions, heap |
-| `docker compose up -d` | Run both services with volumes and health checks |
-
-## 📜 License
-
-This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
+| `npm run adr:lint` | Validate `decisions/*.md` against MADR 3.0.0 |
+| `npm run verify` | Run `check`, `lint`, `test:run`, `cms:check`, `adr:lint`, and `docs:audit` |
+| `npm run sync:serve` | Start reference progress sync REST server |
+| `npm run cms:serve` | Start reference CMS REST server |
+| `npm run services:smoke` | Smoke-test both reference services |
+| `docker compose up -d` | Run both reference services via Docker |
 
 ---
+
+## 📂 Project Structure
+
+```text
+ArchAcademy/
+├── .github/workflows/      # CI/CD workflows
+├── decisions/              # Architecture Decision Records (MADR 3.0.0)
+├── public/                 # Static assets, PWA manifest, precached CMS JSON
+├── scripts/                # Graph generator, CMS export, ADR lint, content audits
+├── server/                 # Reference REST services (progress sync & CMS)
+├── src/
+│   ├── domain/             # Entities, repository ports & pure use cases (TopologyAnalyzer, AdrGenerator, etc.)
+│   ├── infrastructure/     # CMS client, cloud sync, offline cache & Zustand stores
+│   ├── i18n/               # EN/TR localization catalogs
+│   ├── presentation/       # UI components, 90+ pages, hooks, themes & routing
+│   ├── tests/              # Unit & integration tests
+│   └── assets/             # Local images & styles
+├── eslint.config.js        # ESLint v9 configuration
+└── vite.config.js          # Vite, PWA & Vitest configuration
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the **GNU General Public License v3.0** — see the [LICENSE](LICENSE) file for details.
