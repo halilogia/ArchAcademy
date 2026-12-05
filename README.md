@@ -6,6 +6,7 @@
 
 <br />
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg?logo=github)](https://halilogia.github.io/ArchAcademy/)
 [![Version](https://img.shields.io/badge/version-1.4.1-blue.svg)](package.json)
 [![GPL-3.0 License](https://img.shields.io/badge/License-GPL%203.0-blue.svg)](LICENSE)
 [![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev/)
